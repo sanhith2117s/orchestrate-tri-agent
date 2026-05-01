@@ -1,134 +1,280 @@
-# HackerRank Orchestrate
+# 🧠 Support Ticket Automation Agent (HackerRank Orchestrate)
 
-Starter repository for the **HackerRank Orchestrate** 24-hour hackathon (May 1–2, 2026).
+## 📌 Overview
 
-Build a terminal-based AI agent that triages real support tickets across three product ecosystems; **HackerRank**, **Claude**, and **Visa** — using only the support corpus shipped in this repo.
+This project implements an AI-powered support ticket agent that processes incoming tickets and produces structured outputs:
 
-Read [`problem_statement.md`](./problem_statement.md) for the full task spec, input/output schema, and allowed values, and [`evalutation_criteria.md`](./evalutation_criteria.md) for how submissions are scored.
+* `status` → replied / escalated
+* `product_area` → domain classification
+* `response` → grounded answer
+* `justification` → reasoning trace
+* `request_type` → ticket category
 
----
-
-## Contents
-
-1. [Repository layout](#repository-layout)
-2. [What you need to build](#what-you-need-to-build)
-3. [Where your code goes](#where-your-code-goes)
-4. [Quickstart](#quickstart)
-5. [Chat transcript logging](#chat-transcript-logging)
-6. [Submission](#submission)
-7. [Judge interview](#judge-interview)
-8. [Evaluation criteria](#evaluation-criteria)
+The system is designed using a **Retrieval-Augmented Generation (RAG)** approach combined with **rule-based decision logic** for safety and determinism.
 
 ---
 
-## Repository layout
+## ⚙️ Architecture
+
+The solution follows a modular pipeline:
 
 ```
-.
-├── AGENTS.md                       # Rules for AI coding tools + transcript logging
-├── problem_statement.md            # Full task description and I/O schema
-├── README.md                       # You are here
-├── code/                           # ← Build your agent here
-│   └── main.py                     #   Entry point (rename/extend as you like)
-├── data/                           # Local-only support corpus (no network needed)
-│   ├── hackerrank/                 #   HackerRank help center
-│   ├── claude/                     #   Claude Help Center export
-│   └── visa/                       #   Visa consumer + small-business support
-└── support_tickets/
-    ├── sample_support_tickets.csv  # Inputs + expected outputs (for development)
-    ├── support_tickets.csv         # Inputs only (run your agent on these)
-    └── output.csv                  # Write your agent's predictions here
+Ticket → Classification → Retrieval → Decision → Response → Logging → Output CSV
+```
+
+### Components
+
+* **classifier.py**
+
+  * Classifies request into:
+
+    * `product_issue`
+    * `bug`
+    * `feature_request`
+    * `invalid`
+
+* **retriever.py**
+
+  * Loads support documents from `/data`
+  * Creates embeddings using a sentence-transformer model
+  * Retrieves top-k relevant chunks using cosine similarity
+
+* **decision.py**
+
+  * Determines:
+
+    * `status` (replied / escalated)
+    * `confidence` (based on similarity score)
+  * Handles:
+
+    * low confidence
+    * sensitive requests (fraud, security, etc.)
+
+* **responder.py**
+
+  * Generates responses grounded strictly in retrieved documents
+
+* **utils.py**
+
+  * Logging system (`log.txt`)
+  * Tracks each decision step for transparency
+
+* **main.py**
+
+  * Orchestrates the full pipeline
+  * Produces final `output.csv`
+
+---
+
+## 🧪 Approach
+
+### 1. Retrieval-Augmented Generation (RAG)
+
+* All responses are grounded in the provided `/data` corpus
+* Prevents hallucination
+* Ensures traceability
+
+---
+
+### 2. Similarity-Based Confidence
+
+* Confidence is computed from cosine similarity between:
+
+  * ticket embedding
+  * retrieved document embeddings
+
+```
+confidence = average(top_k similarity scores)
+```
+
+* Used for escalation decisions:
+
+  * `< 0.35` → escalate
+  * `>= 0.35` → respond
+
+---
+
+### 3. Rule-Based Decision Layer
+
+Ensures safe and deterministic behavior:
+
+* Always escalate:
+
+  * fraud / stolen / hacked
+  * security vulnerabilities
+  * destructive requests
+
+* Escalate if:
+
+  * low similarity (not grounded)
+  * invalid query
+
+---
+
+### 4. Request Type Classification
+
+Keyword-based classification:
+
+| Type            | Description                |
+| --------------- | -------------------------- |
+| product_issue   | General support queries    |
+| bug             | System errors/failures     |
+| feature_request | Requests for new features  |
+| invalid         | Out-of-scope / non-support |
+
+---
+
+### 5. Product Area Detection
+
+Maps tickets to domains:
+
+* billing
+* technical
+* account_access
+* security
+* general
+
+---
+
+## 📂 Project Structure
+
+```
+project/
+│
+├── code/
+│   ├── main.py
+│   ├── classifier.py
+│   ├── retriever.py
+│   ├── decision.py
+│   ├── responder.py
+│   └── utils.py
+│
+├── data/                # Support documentation corpus
+├── support_tickets/     # Input CSV
+├── output/              # Generated output.csv
+├── log.txt              # Execution trace
+└── README.md
 ```
 
 ---
 
-## What you need to build
+## 🚀 Setup Instructions
 
-A terminal-based agent that, for each row in `support_tickets/support_tickets.csv`, produces:
-
-| Column         | Allowed values                                          |
-| -------------- | ------------------------------------------------------- |
-| `status`       | `replied`, `escalated`                                  |
-| `product_area` | most relevant support category / domain area            |
-| `response`     | user-facing answer grounded in the provided corpus      |
-| `justification`| concise explanation of the routing/answering decision   |
-| `request_type` | `product_issue`, `feature_request`, `bug`, `invalid`    |
-
-Hard requirements (from `problem_statement.md`):
-
-- Must be **terminal-based**.
-- Must use **only the provided support corpus** (no live web calls for ground-truth answers).
-- Must **escalate** high-risk, sensitive, or unsupported cases instead of guessing.
-- Must avoid hallucinated policies or unsupported claims.
-
-Beyond that you are free to bring your own approach — RAG, vector DBs, tool use, structured output, agent frameworks, classical ML, or anything else.
-
----
-
-## Where your code goes
-
-All of your work belongs in [`code/`](./code/). The repo ships with an empty `code/main.py` you can grow into your full agent — add more modules (`agent.py`, `retriever.py`, `classifier.py`, etc.) next to it as needed.
-
-Conventions:
-
-- Put a **README inside `code/`** describing how to install dependencies and run your agent.
-- Read secrets **from environment variables only** (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, …). Copy `.env.example` → `.env` (already gitignored) if you keep one. **Never hardcode keys.**
-- Be **deterministic** where possible. Seed any random sampling.
-- Write responses to `support_tickets/output.csv`.
-
----
-
-## Quickstart
-
-Clone this repository:
+### 1. Clone repository
 
 ```bash
-git clone git@github.com:interviewstreet/hackerrank-orchestrate-may26.git
-cd hackerrank-orchestrate-may26
+git clone <repo-url>
+cd project
 ```
 
-You are free to use any language or runtime. We recommend **Python**, **JavaScript**, or **TypeScript**.
+---
+
+### 2. Create virtual environment
+
+```bash
+python -m venv venv
+venv\Scripts\activate   # Windows
+```
 
 ---
 
-## Chat transcript logging
+### 3. Install dependencies
 
-This repo ships with an `AGENTS.md` that any modern AI coding tool (Cursor, Claude Code, Codex, Gemini CLI, Copilot, etc.) will read. It instructs the tool to append every conversation turn to a single shared log file:
+```bash
+pip install -r requirements.txt
+```
 
-| Platform       | Path                                              |
-| -------------- | ------------------------------------------------- |
-| macOS / Linux  | `$HOME/hackerrank_orchestrate/log.txt`            |
-| Windows        | `%USERPROFILE%\hackerrank_orchestrate\log.txt`    |
+If not available:
 
-You don't need to do anything to enable it — just use your AI tool normally. You'll upload this `log.txt` as your chat transcript at submission time.
-
----
-
-## Submission
-
-Submit on the HackerRank Community Platform:
-<https://www.hackerrank.com/contests/hackerrank-orchestrate-may26/challenges/support-agent/submission>
-
-You will upload **three** files:
-
-1. **Code zip** — zip your `code/` directory and upload it. Exclude virtualenvs, `node_modules`, build artifacts, the `data/` corpus, and the `support_tickets/` CSVs.
-2. **Predictions CSV** — your agent's output for `support_tickets/support_tickets.csv` (i.e. the populated `output.csv`).
-3. **Chat transcript** — the `log.txt` from the path in [Chat transcript logging](#chat-transcript-logging).
+```bash
+pip install pandas tqdm scikit-learn sentence-transformers
+```
 
 ---
 
-## Judge interview
+### 4. Run the pipeline
 
-After a successful submission, your AI Judge interview will happen within a few hours after the hackathon ends. It will stay open for the next 4 hours. 
-
-The AI Judge will have access to your submission and may ask about your approach, decisions, and how you used AI while building your solution. The interview will be 30 minutes long, and keeping your camera on is mandatory.
-
-Results will be announced on May 15, 2026
+```bash
+python code/main.py
+```
 
 ---
 
-## Evaluation criteria
+## 📊 Output
 
-Submissions are scored across four dimensions: agent design (your `code/`), the AI Judge interview, output accuracy on `support_tickets/output.csv`, and AI fluency from your chat transcript.
+### output/output.csv
 
-See [`evalutation_criteria.md`](./evalutation_criteria.md) for the full rubric.
+Contains:
+
+| status | product_area | response | justification | request_type |
+
+---
+
+### log.txt
+
+Tracks:
+
+* ticket
+* classification
+* confidence
+* retrieved docs count
+* timestamp
+
+Used for evaluation of **AI fluency and reasoning**
+
+---
+
+## ⚠️ Assumptions & Trade-offs
+
+* No labeled dataset → avoided supervised ML
+
+* Used RAG for:
+
+  * grounding
+  * explainability
+  * faster development
+
+* Rule-based classification ensures:
+
+  * deterministic outputs
+  * easier debugging
+
+---
+
+## 🚨 Failure Modes
+
+* Ambiguous tickets → may misclassify request_type
+* Low similarity → over-escalation possible
+* Keyword-based logic → limited semantic understanding
+
+---
+
+## 🔧 Future Improvements
+
+* Replace rule-based classifier with fine-tuned ML model
+* Improve semantic intent detection
+* Add hybrid scoring (similarity + LLM confidence)
+* Better multilingual handling
+
+---
+
+## 🎯 Key Strengths
+
+* Grounded responses (no hallucination)
+* Clear escalation logic
+* Deterministic and reproducible
+* Modular and extensible design
+
+---
+
+## 🧑‍💻 Author Notes
+
+This system was intentionally designed to balance:
+
+* **accuracy**
+* **safety**
+* **interpretability**
+
+All major decisions (retrieval, classification, escalation) are transparent and explainable.
+
+---
