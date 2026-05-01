@@ -1,0 +1,198 @@
+status,product_area,response,justification,request_type
+replied,general,"Based on support documentation:
+
+- Claude mirrors your existing permissions — you cannot access information you don't already have access to in Google Workspace.
+> **Note:** You must add members to your Console organization by following [these instructions](https://support.claude.com/en/articles/13443764-inviting-members-to-the-claude-console) before you can add them to a Workspace.
+1. Navigate to the Organization and access section in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or the Identity and access section in Console (**[platform.claude.com/settings/identity](http://platform.claude.com/settings/identity)**).
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,general,"Based on support documentation:
+
+This guide outlines how to use the Recruitee - HackerRank Integration to send HackerRank test invitations and review test results.
+The report opens in the **HackerRank** platform, and the recruiter can review the candidate’s assessment results.
+Follow the below steps as a recruiter to send an invitation to external candidates to take up a HackerRank Test.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,billing,Please contact your issuing bank to dispute the charge. Visa does not directly handle merchant disputes.,Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,billing,"Based on support documentation:
+
+- [Purchase Mock Interview Credits](subscriptions-payments-and-billing/3282259518-purchase-mock-interviews.md)
+**Note:** Block at least 30 minutes of uninterrupted time to complete the mock interview successfully.
+**Note:** Block at least one hour of uninterrupted time to complete the mock interview successfully.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,bug
+replied,billing,"Based on support documentation:
+
+2. Your payment method failed and your account was downgraded. To check this, navigate to [Settings > Billing](https://claude.ai/settings/billing) to confirm your recent payment status and update your payment method or billing details if needed.
+If you're unable to log in to the account associated with your payment (for example, if you can't access the email account you used to sign up), you'll need to **[contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** using another email and 'cc' the email address tied to the account you can't access. Write back to cancel your paid plan and request a refund so our team can assist.
+If you have access to another payment method, consider using it to complete your purchase. It may be worthwhile to attempt the transaction again at a later time as temporary technical issues or network disruptions can sometimes cause declines, which may resolve on their own.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,general,"Based on support documentation:
+
+This article describes the configuration steps required for integrating  HackerRank with Jobvite.
+For more information on how to use HackerRank Interviews or to sign up for a HackerRank account, [visit here](https://www.hackerrank.com/products/developer-skills-platform/interview/)
+It is a good practice to familiarize your Candidates with the HackerRank platform before your hiring process begins. Communicate with your candidates about how HackerRank assessments work, what they can expect, or how long it may take. These practices reduce any surprises for your candidates and help maintain a positive atmosphere during each step of the hiring process. This article will help you with a few important aspects to consider in making the hiring process successful.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,general,"Based on support documentation:
+
+The **Home** and **Apply** tabs will be deprecated, but the features of the **Home** tab remain accessible under other tabs.
+- **Job listings**: Job listings feature has been removed following the deprecation of the **Apply** tab.
+3. Click on the tab you want to view (Skills, Connectors, or Plugins), then the “+” button.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,general,"Based on support documentation:
+
+2.  Open the challenge in another supported browser, such as the latest versions of Chrome, Firefox, or Edge, for full compatibility.
+2.  In the confirmation pop-up up window, click **Confirm** to publish the challenge.
+1.  Wait for the challenge results to process. Challenge results usually appear shortly after you submit a solution. Once the system evaluates your submission, you can see your points, badges, and rank in the upper-right corner of the challenge page.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,technical,"Based on support documentation:
+
+- **System compatibility and permissions:** Candidates must meet technical requirements for network stability, supported operating systems, and supported browsers. The test does not begin until all requirements are met.
+- Ask them to check their network coverage before taking the Test. Provide them with an Internet[compatibility check](https://www.hackerrank.com/compatibility) to check their connectivity.
+Use a [supported browser](https://candidatesupport.hackerrank.com/articles/8455316478-browser-recommendations-for-hackerrank-interviews) and run the [System Compatibility Check](https://www.hackerrank.com/compatibility) to identify browser, network, or device issues.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,bug
+replied,general,"Based on support documentation:
+
+Would you like to schedule time with a Solutions Engineer(SE) to address your questions about HackerRank? Below are links to schedule time with members of the SE team. Please take a look at the common items cited below.
+You can reschedule an interview to a different time. When you reschedule, HackerRank automatically sends email notifications to the candidate and interviewers with the updated time.
+| [Workday](https://support.hackerrank.com/articles/3252953266-workday---hackerrank-integration) | Send HackerRank test invites and review test scores within Workday. |
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,general,"Based on support documentation:
+
+- If no other interviewers are present, the candidate moves to the lobby, and the interview ends automatically after an hour of inactivity.
+- **Move candidates to lobby:** If no interviewer joins a scheduled interview within 3 minutes, candidates are now automatically moved to the lobby. This helps reduce confusion and ensures candidates aren’t left waiting in an empty session.
+Observation Mode in HackerRank Interviews allows interviewers  to monitor a candidate’s screen activity in real time. This feature operates similarly to screen sharing, enabling you to observe the candidate's progress throughout the interview without interruption.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,feature_request
+replied,general,"Based on support documentation:
+
+> **Note:** If the link has been disabled or regenerated by your admin, it will no longer work. Ask your admin to share a new link.
+Try sending your message again. If the problem persists, you can **[contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+2\. Check the status of your devices. A green check mark next to each device indicates it works correctly. If a device does not show a green check mark, follow the troubleshooting tips provided.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,bug
+replied,general,"Based on support documentation:
+
+3.  Click the more options menu (**⋮**) next to the interview you want to delete.
+3.  In the **Share Interview Template** dialog box, select the user or team you want to remove.
+1.  Click on the **Vertical Ellipsis** icon for the question you want to delete on the **Interview** home page.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,general,"Based on support documentation:
+
+To use the **Pause Subscription** feature, ensure the following conditions are met:
+<li><p>[ServiceNow Hiring Challenge](https://www.hackerrank.com/event/servicenow-hiring-challenge)</p></li>
+For more information, see [📄 The Next-Generation of Hiring: Interview Features](/articles/5377881818).
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,bug
+replied,general,"Based on support documentation:
+
+If you see a generic error message when attempting to log in to your Claude account (e.g, ""There was an error logging you in""), try the following troubleshooting steps:
+- [Troubleshoot Claude error messages](https://support.claude.com/en/articles/12466728-troubleshoot-claude-error-messages)
+- [Troubleshoot Claude error messages](claude/troubleshooting/12466728-troubleshoot-claude-error-messages.md)
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,bug
+escalated,security,This issue requires human support and has been escalated.,High-risk or unsafe request (confidence=0.1) → escalated.,product_issue
+replied,general,"Based on support documentation:
+
+- To use the resume builder, select a resume from the preview pane and click **Choose Resume**.
+- [Create a Resume with Resume Builder](additional-resources/job-search-and-applications/9106957203-create-a-resume-with-resume-builder.md)
+source_url: ""https://help.hackerrank.com/articles/9106957203-create-a-resume-with-resume-builder""
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,bug
+replied,general,"Based on support documentation:
+
+When you update your name, the change applies to all your certificates. After you update it, you cannot change it again.
+6.  Enter your first name and last name exactly as you want them to appear on your certificate. You cannot change these names later.
+1.  Make sure you are logged in to the same HackerRank Community account you used to take the certification test. Certificates do not appear in other accounts.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,general,"Based on support documentation:
+
+To dispute a charge, please contact your issuer or bank using the freephone number (only free when dialling from within the USA) located on the front or back of your Visa card. In many cases, your issuer or bank will require detailed information regarding the transaction before resolving the disputed charge.
+If you see a charge you don’t recognise or if you notice any inconsistencies, contact your bank immediately.
+Disputes refer to the reversal of the value (in whole or in part) of a transaction by the card issuer to the acquirer, and usually, by the merchant bank to the merchant. Chargeback can be costly for merchants – you could lose both the cash amount of the transaction as well as the related merchandise, and may also incur internal handling costs.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,general,"Based on support documentation:
+
+After Claude identifies vulnerabilities, you can ask it to implement fixes directly. This keeps security reviews integrated into your development workflow, allowing you to address issues when they're easiest to resolve.
+Claude Security is a capability built into **[Claude](https://claude.ai)** that scans codebases for security vulnerabilities and suggests targeted patches for human review. It helps teams find and fix issues that traditional methods often miss.
+- [Claude Security](claude/features-and-capabilities/14661296-claude-security.md)
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,general,"Based on support documentation:
+
+- If you want to ensure that Claude uses web search, include ""Search the web"" or ""Use web search"" in your prompt to Claude.
+- For content removal requests, please visit our **[Blocking and Removing Content from Claude](https://support.claude.com/en/articles/10684638-reporting-blocking-and-removing-content-from-claude)** page.
+When “Web search” is toggled on, Claude can also retrieve content directly from web pages when provided with specific URLs. This feature, called web fetch, allows Claude to access and analyze the full content of articles, blog posts, and other web pages you want to discuss.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,billing,"Based on support documentation:
+
+Access cash, wherever you are. [Explore Visa ATMs](https://www.visa.com/locator/atm)
+Look out for ATMs with Visa PLUS mark anywhere to withdraw local currency with ease. Visa cards that bear the PLUS logo can be used for cash withdrawals, using the same PIN at ATMs worldwide. [Click here](http://www.visa.com/atmlocator) to locate ATMs.
+To find an ATM, please use Visa’s [ATM locator](https://www.visa.com/atmlocator/) to get currency at over 2 million ATMs worldwide.
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,general,"Based on support documentation:
+
+While we're constantly updating Claude's data, each model has a knowledge cutoff:
+- **Note**: If you are using our consumer products (e.g. Claude Free, Pro, and Max ( when using Claude Code with those accounts) and you have chosen to allow us to use your chats and coding sessions for model training, then any content you copy/paste from your Gmail or Calendar or Claude's responses which include specific information from these connectors may be used to improve our models. For more information, refer to **[Is my data used for model training?](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)**
+- [How up-to-date is Claude's training data?](https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data)
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+escalated,general,This issue requires human support and has been escalated.,High-risk or unsafe request (confidence=0.1) → escalated.,product_issue
+escalated,security,This issue requires human support and has been escalated.,High-risk or unsafe request (confidence=0.1) → escalated.,product_issue
+replied,general,"Based on support documentation:
+
+[Contact AWS Support](https://aws.amazon.com/contact-us/) for Claude in Amazon Bedrock support inquiries or reach out to your AWS account manager. For community-based support, visit [AWS re:Post](https://repost.aws/).
+If you're using Claude through AWS Bedrock, your usage is non-refundable. If you are a customer with a private offer and direct contract with Anthropic for your Bedrock usage, you can reach out to your Anthropic relationship manager for additional assistance.
+- [What AWS Regions are Claude models available in Amazon Bedrock?](https://support.claude.com/en/articles/10280791-what-aws-regions-are-claude-models-available-in-amazon-bedrock)
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,bug
+replied,account_access,"Based on support documentation:
+
+- Note that if you want to delete these additional user accounts, you could do so from the integration settings page in HackerRank.
+Contact HackerRank Support at [help@hackerrank.com](mailto:help@hackerrank.com) and request account deletion.
+**Note:** Remove all users before deleting the team. For more information, see [Removing a team member](https://support.hackerrank.com/articles/2203617737-manage-team-members#removing-a-team-member).
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,product_issue
+replied,general,"Based on support documentation:
+
+- Connect Claude to relevant connectors to provide seamless access to key context (Google Drive, Slack, etc.).
+1. **Get your Claude API key:** If you don't yet have an API key, you can make API keys in the Claude Console.
+The Claude widget puts Claude's key features right on your home screen. To add it:
+
+Answer:
+We recommend following the above guidance. If the issue persists, please contact support.",Grounded response using retrieved docs (confidence=0.9).,feature_request
+replied,billing,Please contact your issuing bank to dispute the charge. Visa does not directly handle merchant disputes.,Grounded response using retrieved docs (confidence=0.9).,product_issue
